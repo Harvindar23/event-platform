@@ -15,11 +15,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**
- * Gives every request a correlation id: the caller's X-Correlation-Id if it sent a usable one,
- * otherwise a new UUID. The id goes into the logging MDC, so every log line written while
- * handling the request carries it, and is echoed back in the response header.
- */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class CorrelationIdFilter extends OncePerRequestFilter {
@@ -33,7 +28,6 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         try {
             chain.doFilter(request, response);
         } finally {
-            // Tomcat reuses threads; a leftover MDC value would leak into the next request's logs.
             MDC.remove(LoggingConstants.MDC_CORRELATION_ID);
         }
     }
