@@ -12,6 +12,7 @@ public class EventMetrics {
     private final Counter receivedSingle;
     private final Counter receivedBatch;
     private final DistributionSummary batchSize;
+    private final Counter duplicates;
 
     public EventMetrics(MeterRegistry registry) {
         this.receivedSingle = Counter.builder(EventConstants.METRIC_EVENTS_RECEIVED)
@@ -25,6 +26,9 @@ public class EventMetrics {
         this.batchSize = DistributionSummary.builder(EventConstants.METRIC_BATCH_SIZE)
                 .description("Number of events per accepted batch request")
                 .register(registry);
+        this.duplicates = Counter.builder(EventConstants.METRIC_EVENTS_DUPLICATE)
+                .description("Resubmitted events ignored by idempotency")
+                .register(registry);
     }
 
     public void recordSingle() {
@@ -34,5 +38,9 @@ public class EventMetrics {
     public void recordBatch(int size) {
         receivedBatch.increment(size);
         batchSize.record(size);
+    }
+
+    public void recordDuplicate() {
+        duplicates.increment();
     }
 }

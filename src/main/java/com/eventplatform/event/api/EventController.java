@@ -18,6 +18,7 @@ import jakarta.validation.constraints.Min;
 import java.net.URI;
 import java.time.Instant;
 import java.util.UUID;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,7 +43,8 @@ public class EventController {
     @PostMapping
     public ResponseEntity<PublishedEventResponse> publish(@Valid @RequestBody PublishEventRequest request) {
         PublishedEventResponse response = ingestionService.publish(request);
-        return ResponseEntity.accepted()
+        HttpStatus status = response.duplicate() ? HttpStatus.OK : HttpStatus.ACCEPTED;
+        return ResponseEntity.status(status)
                 .location(URI.create(EventConstants.BASE_PATH + "/" + response.id()))
                 .body(response);
     }

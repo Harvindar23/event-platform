@@ -7,6 +7,7 @@ public record PublishedEventResponse(
         UUID id,
         String eventId,
         EventStatus status,
-        Instant receivedAt
+        Instant receivedAt,
+        boolean duplicate
 ) {
 }

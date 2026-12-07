@@ -53,6 +53,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.NOT_FOUND, ErrorConstants.TITLE_NOT_FOUND, ex.getMessage());
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ProblemDetail handleConflict(ConflictException ex) {
+        return problem(HttpStatus.CONFLICT, ErrorConstants.TITLE_CONFLICT, ex.getMessage());
+    }
+
     @ExceptionHandler(PayloadTooLargeException.class)
     public ProblemDetail handlePayloadTooLarge(PayloadTooLargeException ex) {
         return problem(HttpStatus.CONTENT_TOO_LARGE, ErrorConstants.TITLE_PAYLOAD_TOO_LARGE, ex.getMessage());

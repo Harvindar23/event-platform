@@ -27,7 +27,10 @@ public final class EventConstants {
     public static final String FIELD_CORRELATION_ID = "correlationId";
     public static final String FIELD_RECEIVED_AT = "receivedAt";
 
+    public static final String TOPIC_EVENTS = "events.v1";
+
     public static final String METRIC_EVENTS_RECEIVED = "events.received";
+    public static final String METRIC_EVENTS_DUPLICATE = "events.duplicate";
     public static final String METRIC_BATCH_SIZE = "events.ingest.batch.size";
     public static final String TAG_INGESTION_MODE = "mode";
     public static final String MODE_SINGLE = "single";

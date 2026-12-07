@@ -9,14 +9,12 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 import org.hibernate.annotations.ColumnTransformer;
-import org.hibernate.annotations.UuidGenerator;
 
 @Entity
 @Table(name = "events")
 public class Event {
 
     @Id
-    @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
     private UUID id;
 
     @Column(name = "event_id", nullable = false, updatable = false)
@@ -51,8 +49,9 @@ public class Event {
     protected Event() {
     }
 
-    public Event(String eventId, String eventType, String source, String payload, String correlationId,
+    public Event(UUID id, String eventId, String eventType, String source, String payload, String correlationId,
                  Instant occurredAt, Instant receivedAt) {
+        this.id = id;
         this.eventId = eventId;
         this.eventType = eventType;
         this.source = source;
