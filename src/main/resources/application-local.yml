@@ -1,0 +1,6 @@
+# Local development profile (the default profile).
+# The API has no authentication until M7, so the server listens on the
+# loopback interface only: other machines on your network cannot reach it.
+server:
+  address: 127.0.0.1
+  port: 8080
